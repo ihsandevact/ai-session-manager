@@ -1,9 +1,12 @@
 import { SessionDetailView } from "@/domains/session/components/session-detail-view";
 
-export default function SessionDetailPage({
+type Params = { id: string };
+
+export default async function SessionDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<Params>;
 }) {
-  return <SessionDetailView sessionId={params.id} />;
+  const { id } = await params;
+  return <SessionDetailView sessionId={id} />;
 }

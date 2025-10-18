@@ -21,14 +21,13 @@ import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from "next/navigation";
 
 export function AppSidebar() {
-  const { data: sessions, refetch } = useSessions();
+  const { data: sessions } = useSessions();
   const pathname = usePathname();
   const router = useRouter();
 
   const createMutation = useMutation({
     mutationFn: () => createSession("New Session"),
     onSuccess: (data) => {
-      refetch();
       router.push(`/session/${data?.id}`);
     },
   });
